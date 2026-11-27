@@ -1,4 +1,4 @@
-"""3 aday pipeline'ın 5 doğrulama karesinde karşılaştırılması ve nihai seçim (Bölüm 11).
+"""aday pipeline'ın 5 doğrulama karesinde karşılaştırılması ve nihai seçim (Bölüm 11).
 
 Seçim kuralı: en düşük doğrulama MAE; eşitlikte RMSE, sonra ortalama süre,
 sonra adım sayısı (sadelik). Sonuç: validation_results.csv, final_pipeline.json

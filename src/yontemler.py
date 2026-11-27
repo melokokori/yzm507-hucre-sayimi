@@ -8,7 +8,8 @@ Bir pipeline bir sözlükle tanımlanır (JSON'a yazılabilir):
                    | ["gamma", g],
       "yumusatma": ["yok"] | ["gauss", k] | ["median", k],
       "keskin":    ["yok"] | ["unsharp", sigma, miktar] | ["laplace", alfa],
-      "segment":   ["sabit", T] | ["otsu"] | ["adaptif", blok, C] | ["triangle"],
+      "segment":   ["sabit", T] | ["otsu"] | ["adaptif", blok, C] | ["triangle"]
+                   | ["pencere", [s0, s1, ..., sn]],
       "morfoloji": [["open", r], ["close", r], ["erode", r], ["dilate", r], ["doldur"]],
       "ayirma":    ["yok"] | ["watershed", min_mesafe],
       "min_alan":  piksel
@@ -96,6 +97,16 @@ def esikle(img, ayar):
             img, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, int(ayar[1]), -float(ayar[2])
         )
         return maske > 0
+    if ad == "pencere":  # çok pencereli eşik: her yoğunluk penceresinde ayrı Otsu, sonuçlar birleşir
+        sinirlar = ayar[1]  # ör. [0, 30, 255] -> pencereler [0,30] ve [30,255]
+        maske = np.zeros(img.shape, bool)
+        for alt, ust in zip(sinirlar[:-1], sinirlar[1:]):
+            degerler = img[(img >= alt) & (img <= ust)]
+            if degerler.size == 0 or degerler.min() == degerler.max():
+                continue
+            esik = filters.threshold_otsu(degerler)
+            maske |= (img > esik) & (img >= alt)
+        return maske
     raise ValueError(ayar)
 
 

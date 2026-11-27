@@ -1,5 +1,6 @@
 pipeline,kaynak_deney,MAE,RMSE,Bias,Tam_dogru_orani,Ort_sure_sn,adim_sayisi,secim,ayar
-Baseline,baseline,6.2,7.5233,-6.2,0.0,0.0302,2,referans,"{""min_alan"": 50}"
-Pipeline A,E07,1.0,1.1832,1.0,0.2,0.0266,3,,"{""yumusatma"": [""gauss"", 5], ""min_alan"": 300, ""segment"": [""sabit"", 5]}"
-Pipeline B,E13,1.0,1.0,1.0,0.0,0.0287,3,SEÇİLDİ,"{""segment"": [""adaptif"", 101, 2], ""min_alan"": 300, ""yumusatma"": [""gauss"", 3]}"
-Pipeline C,E33,1.2,1.2649,1.2,0.0,0.3121,7,,"{""yumusatma"": [""gauss"", 5], ""segment"": [""otsu""], ""min_alan"": 300, ""yogunluk"": [""histeq""], ""morfoloji"": [[""open"", 2], [""doldur""]], ""ayirma"": [""watershed"", 20]}"
+Baseline,baseline,6.2,7.5233,-6.2,0.0,0.0249,2,referans,"{""min_alan"": 50}"
+Pipeline A,E07,1.0,1.1832,1.0,0.2,0.0206,3,,"{""yumusatma"": [""gauss"", 5], ""min_alan"": 300, ""segment"": [""sabit"", 5]}"
+Pipeline B,E13,1.0,1.0,1.0,0.0,0.0236,3,SEÇİLDİ,"{""segment"": [""adaptif"", 101, 2], ""min_alan"": 300, ""yumusatma"": [""gauss"", 3]}"
+Pipeline C,E33,1.2,1.2649,1.2,0.0,0.2948,7,,"{""yumusatma"": [""gauss"", 5], ""segment"": [""otsu""], ""min_alan"": 300, ""yogunluk"": [""histeq""], ""morfoloji"": [[""open"", 2], [""doldur""]], ""ayirma"": [""watershed"", 20]}"
+Pipeline D,E37,1.0,1.1832,1.0,0.2,0.0337,3,,"{""yumusatma"": [""gauss"", 5], ""min_alan"": 300, ""segment"": [""pencere"", [0, 15, 60, 255]]}"

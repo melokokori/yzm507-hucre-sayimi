@@ -69,6 +69,13 @@ DENEYLER = [
      {**G5_OTSU, "yogunluk": ["histeq"], "morfoloji": [["open", 2], ["doldur"]], "ayirma": ["watershed", 20]}),
     ("E34", "tam_pipeline", "histeq", "E03 + closing r=2 -> doldur",
      {**G5_OTSU, "yogunluk": ["histeq"], "morfoloji": [["close", 2], ["doldur"]]}),
+    # --- Çok pencereli eşik (hocanın H10 önerisi: her yoğunluk penceresinde ayrı Otsu, birleşim)
+    ("E35", "segmentasyon", "pencere", "2 pencere [0,30],[30,255]", {**ORJ_G5, "segment": ["pencere", [0, 30, 255]]}),
+    ("E36", "segmentasyon", "pencere", "2 pencere [0,20],[20,255]", {**ORJ_G5, "segment": ["pencere", [0, 20, 255]]}),
+    ("E37", "segmentasyon", "pencere", "3 pencere [0,15],[15,60],[60,255]", {**ORJ_G5, "segment": ["pencere", [0, 15, 60, 255]]}),
+    ("E38", "segmentasyon", "pencere", "3 pencere [0,10],[10,40],[40,255]", {**ORJ_G5, "segment": ["pencere", [0, 10, 40, 255]]}),
+    ("E39", "tam_pipeline", "pencere", "E37 + erosion r=2 -> dilation r=2",
+     {**ORJ_G5, "segment": ["pencere", [0, 15, 60, 255]], "morfoloji": [["erode", 2], ["dilate", 2]]}),
 ]
 
 
@@ -129,9 +136,10 @@ def calistir_hepsi():
 
 
 def adaylari_sec(kayitlar):
-    """Her segmentasyon ailesinin (sabit / adaptif / histeq+Otsu) geliştirmedeki en iyisi."""
+    """Her segmentasyon ailesinin (sabit / adaptif / histeq+Otsu / çok pencere) geliştirmedeki en iyisi."""
     adaylar = {}
-    for aile, ad in (("sabit", "Pipeline A"), ("adaptif", "Pipeline B"), ("histeq", "Pipeline C")):
+    for aile, ad in (("sabit", "Pipeline A"), ("adaptif", "Pipeline B"), ("histeq", "Pipeline C"),
+                     ("pencere", "Pipeline D")):
         aday = [k for k in kayitlar if k["aile"] == aile]
         en = min(aday, key=lambda k: (k["MAE"], k["RMSE"], k["Ort_sure_sn"]))
         adaylar[ad] = {"kaynak_deney": en["deney_id"], "ayar": json.loads(en["ayar_json"])}

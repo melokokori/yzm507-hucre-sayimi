@@ -129,6 +129,35 @@
         ],
         "min_alan": 300
       }
+    },
+    "Pipeline D": {
+      "kaynak_deney": "E37",
+      "ayar": {
+        "yogunluk": [
+          "orijinal"
+        ],
+        "yumusatma": [
+          "gauss",
+          5
+        ],
+        "keskin": [
+          "yok"
+        ],
+        "segment": [
+          "pencere",
+          [
+            0,
+            15,
+            60,
+            255
+          ]
+        ],
+        "morfoloji": [],
+        "ayirma": [
+          "yok"
+        ],
+        "min_alan": 300
+      }
     }
   }
 }
