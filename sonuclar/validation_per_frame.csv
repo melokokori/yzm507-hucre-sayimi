@@ -1,0 +1,21 @@
+pipeline,kare,gercek,tahmin,hata,sure_sn
+Baseline,01/t022,24,10,-14,0.0296
+Baseline,01/t052,21,14,-7,0.0307
+Baseline,01/t056,21,16,-5,0.0293
+Baseline,01/t062,21,19,-2,0.03
+Baseline,01/t082,20,17,-3,0.0313
+Pipeline A,01/t022,24,24,0,0.0238
+Pipeline A,01/t052,21,22,1,0.0293
+Pipeline A,01/t056,21,22,1,0.0257
+Pipeline A,01/t062,21,22,1,0.0286
+Pipeline A,01/t082,20,22,2,0.0256
+Pipeline B,01/t022,24,25,1,0.0276
+Pipeline B,01/t052,21,22,1,0.0322
+Pipeline B,01/t056,21,22,1,0.0299
+Pipeline B,01/t062,21,22,1,0.028
+Pipeline B,01/t082,20,21,1,0.0257
+Pipeline C,01/t022,24,25,1,0.3151
+Pipeline C,01/t052,21,22,1,0.3061
+Pipeline C,01/t056,21,22,1,0.3092
+Pipeline C,01/t062,21,22,1,0.3216
+Pipeline C,01/t082,20,22,2,0.3083

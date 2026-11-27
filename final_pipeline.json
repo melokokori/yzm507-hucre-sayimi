@@ -1,0 +1,134 @@
+{
+  "seed": 11045,
+  "secim_kurali": "en dusuk dogrulama MAE; esitlikte RMSE, ortalama sure, adim sayisi",
+  "nihai_pipeline": {
+    "ad": "Pipeline B",
+    "kaynak_deney": "E13",
+    "ayar": {
+      "yogunluk": [
+        "orijinal"
+      ],
+      "yumusatma": [
+        "gauss",
+        3
+      ],
+      "keskin": [
+        "yok"
+      ],
+      "segment": [
+        "adaptif",
+        101,
+        2
+      ],
+      "morfoloji": [],
+      "ayirma": [
+        "yok"
+      ],
+      "min_alan": 300
+    }
+  },
+  "baseline": {
+    "ayar": {
+      "yogunluk": [
+        "orijinal"
+      ],
+      "yumusatma": [
+        "yok"
+      ],
+      "keskin": [
+        "yok"
+      ],
+      "segment": [
+        "otsu"
+      ],
+      "morfoloji": [],
+      "ayirma": [
+        "yok"
+      ],
+      "min_alan": 50
+    }
+  },
+  "adaylar": {
+    "Pipeline A": {
+      "kaynak_deney": "E07",
+      "ayar": {
+        "yogunluk": [
+          "orijinal"
+        ],
+        "yumusatma": [
+          "gauss",
+          5
+        ],
+        "keskin": [
+          "yok"
+        ],
+        "segment": [
+          "sabit",
+          5
+        ],
+        "morfoloji": [],
+        "ayirma": [
+          "yok"
+        ],
+        "min_alan": 300
+      }
+    },
+    "Pipeline B": {
+      "kaynak_deney": "E13",
+      "ayar": {
+        "yogunluk": [
+          "orijinal"
+        ],
+        "yumusatma": [
+          "gauss",
+          3
+        ],
+        "keskin": [
+          "yok"
+        ],
+        "segment": [
+          "adaptif",
+          101,
+          2
+        ],
+        "morfoloji": [],
+        "ayirma": [
+          "yok"
+        ],
+        "min_alan": 300
+      }
+    },
+    "Pipeline C": {
+      "kaynak_deney": "E33",
+      "ayar": {
+        "yogunluk": [
+          "histeq"
+        ],
+        "yumusatma": [
+          "gauss",
+          5
+        ],
+        "keskin": [
+          "yok"
+        ],
+        "segment": [
+          "otsu"
+        ],
+        "morfoloji": [
+          [
+            "open",
+            2
+          ],
+          [
+            "doldur"
+          ]
+        ],
+        "ayirma": [
+          "watershed",
+          20
+        ],
+        "min_alan": 300
+      }
+    }
+  }
+}
