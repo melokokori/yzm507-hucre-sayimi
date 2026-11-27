@@ -1,0 +1,9 @@
+# Veri seti (Cell Tracking Challenge lisansı gereği repoya konmaz)
+veri/
+# Veri setinden üretilen görseller yalnız raporda
+rapor_gorseller/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+main_ciktili.ipynb
