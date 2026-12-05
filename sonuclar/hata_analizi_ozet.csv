@@ -1,0 +1,7 @@
+grup,yontem,kare_sayisi,gercek,tahmin,yanlis_alarm,yanlis_alarm_kenarda,bolunme,kacirilan,birlesme_kaybi,birlesik_bolge,sonuk_hucre,bulunan_hucre_ort_yogunluk,kacan_hucre_ort_yogunluk
+gelistirme,Baseline,10,23.2,13.4,0.3,0.1,2.5,12.6,0.0,0.0,1.3,54.41,14.8
+gelistirme,Nihai pipeline,10,23.2,23.1,0.8,0.8,0.1,1.0,0.0,0.0,1.3,33.98,3.45
+dogrulama,Baseline,5,21.4,15.2,0.0,0.0,2.8,9.0,0.0,0.0,0.2,52.48,16.51
+dogrulama,Nihai pipeline,5,21.4,22.4,1.0,1.0,0.2,0.2,0.0,0.0,0.2,37.67,3.37
+test,Baseline,15,25.73,16.8,1.6,0.0,3.47,14.0,0.0,0.0,5.33,23.43,6.9
+test,Nihai pipeline,15,25.73,23.53,0.27,0.27,1.07,3.53,0.0,0.0,5.33,16.33,2.28

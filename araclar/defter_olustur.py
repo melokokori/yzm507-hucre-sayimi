@@ -27,7 +27,7 @@ nb.cells = [
       "sys.path.insert(0, str(KOK))\n"
       "import numpy as np, pandas as pd, matplotlib.pyplot as plt\n"
       "from IPython.display import Image, display\n"
-      "from src import veri, secim, yontemler, deneyler, dogrulama, test, gorsel\n"
+      "from src import veri, secim, yontemler, deneyler, dogrulama, test, gorsel, analiz\n"
       "pd.set_option('display.max_colwidth', 60)"),
     M("## 1. Veri setinin ön incelemesi (yalnız 01 sekansı)\n"
       "Test sekansı 02'ye pipeline kilitlenene kadar bakılmaz."),
@@ -52,15 +52,23 @@ nb.cells = [
       "Baseline: gri → Otsu → bağlı bileşen (8-komşu) → say. Tek serbest parametresi olan minimum alan, "
       "geliştirme kümesindeki MAE'ye göre {0, 50, 100, 200, 300} içinden seçilir. Diğer deneylerde her aşamada "
       "bir önceki aşamanın ayarı sabit tutulup tek adım değiştirilir."),
-    C("baseline, ref_gel, kayitlar = deneyler.calistir_hepsi()\n"
+    C("# Kilit dosyası varsa (test aşaması geçildi) deneyler yeniden hesaplanır ama kayıtlı CSV'lerin\n"
+      "# üzerine yazılmaz; yalnız sayımların kayıtla birebir aynı olduğu kontrol edilir.\n"
+      "KILITLI = veri.KILIT_DOSYASI.exists()\n"
+      "baseline, ref_gel, kayitlar = deneyler.calistir_hepsi(yaz=not KILITLI)\n"
       "print('geliştirme referansları:', ref_gel, '| baseline:', baseline)\n"
+      "if KILITLI:\n"
+      "    print('44 deneyin sayımları experiments.csv ile aynı mı?', deneyler.kayitla_ayni_mi(kayitlar))\n"
       "ex = pd.read_csv('experiments.csv')\n"
       "ex[['deney_id','asama','degisen','yogunluk','filtre','segmentasyon','morfoloji','ayirma','min_alan',\n"
       "    'MAE','RMSE','Bias','Ort_sure_sn']]"),
     C("display(Image(str(gorsel.deney_grafigi())))"),
     M("## 4. Doğrulama ve nihai pipeline seçimi (Bölüm 11)"),
-    C("ref_dog, sat, nihai = dogrulama.calistir()\n"
+    C("ref_dog, sat, nihai = dogrulama.calistir(dosyaya_yaz=not KILITLI)\n"
       "print('doğrulama referansları:', ref_dog)\n"
+      "print('yeniden seçilen pipeline:', min((s for s in sat if s['pipeline'] != 'Baseline'),\n"
+      "      key=lambda s: (round(s['MAE'], 6), round(s['RMSE'], 6), s['Ort_sure_sn'], s['adim_sayisi']))['pipeline'],\n"
+      "      '| kayıtlı:', nihai['nihai_pipeline']['ad'])\n"
       "display(pd.read_csv('validation_results.csv'))\n"
       "display(pd.read_csv('sonuclar/validation_per_frame.csv').pivot(index='kare', columns='pipeline', values='hata'))\n"
       "print(json.dumps(nihai['nihai_pipeline'], ensure_ascii=False, indent=1))"),
@@ -82,8 +90,14 @@ nb.cells = [
     C("ts, ozet = test.degerlendir()\n"
       "display(pd.read_csv('test_results.csv'))\n"
       "pd.read_csv('sonuclar/test_summary.csv')"),
-    M("## 8. Zamansal analiz ve örnekler (Bölüm 14)"),
-    C("display(Image(str(gorsel.sekil5_zamansal())))\n"
+    M("## 8. Zamansal analiz (Bölüm 14)"),
+    C("display(Image(str(gorsel.sekil5_zamansal())))"),
+    M("## 9. Hata ayrıştırması (Bölüm 15)\n"
+      "Pipeline değiştirilmez. Her referans hücre işareti (TRA) bulunan bölgelerle eşlenir ve sayım hatası "
+      "üç parçaya ayrılır: `tahmin − gerçek = yanlış alarm − kaçırılan − birleşme kaybı`."),
+    C("satirlar, ozet = analiz.calistir_hepsi()\n"
+      "display(pd.DataFrame(ozet))\n"
+      "display(Image(str(gorsel.sekil7_hata_ayristirma())))\n"
       "display(Image(str(gorsel.sekil6_ornekler(nihai))))"),
 ]
 nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}

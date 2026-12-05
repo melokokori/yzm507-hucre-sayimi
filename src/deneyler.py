@@ -113,7 +113,8 @@ def baseline_sec(kareler, referans):
     return {"min_alan": en_iyi[0]}, satirlar
 
 
-def calistir_hepsi():
+def calistir_hepsi(yaz=True):
+    """yaz=False: hesaplar ama experiments.csv'nin üzerine yazmaz (kilit sonrası tekrar kontrolü)."""
     kareler, referans = gelistirme_verisi()
     baseline, b_satirlar = baseline_sec(kareler, referans)
     kayitlar = []
@@ -126,13 +127,21 @@ def calistir_hepsi():
         kayitlar.append({"deney_id": did, "asama": asama, "aile": aile, "degisen": degisen,
                          **_ozet(ayar), **m, "tahminler": " ".join(map(str, t)),
                          "ayar_json": json.dumps(ayar, ensure_ascii=False)})
-    alanlar = list(kayitlar[0].keys())
-    with open(DENEY_CSV, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=alanlar)
-        w.writeheader()
-        for k in kayitlar:
-            w.writerow({a: (round(v, 4) if isinstance(v, float) else v) for a, v in k.items()})
+    if yaz:
+        alanlar = list(kayitlar[0].keys())
+        with open(DENEY_CSV, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=alanlar)
+            w.writeheader()
+            for k in kayitlar:
+                w.writerow({a: (round(v, 4) if isinstance(v, float) else v) for a, v in k.items()})
     return baseline, referans, kayitlar
+
+
+def kayitla_ayni_mi(kayitlar):
+    """Yeniden hesaplanan sayımlar experiments.csv'deki sayımlarla birebir aynı mı?"""
+    with open(DENEY_CSV, encoding="utf-8") as f:
+        eski = {r["deney_id"]: r["tahminler"] for r in csv.DictReader(f)}
+    return all(eski.get(k["deney_id"]) == k["tahminler"] for k in kayitlar) and len(eski) == len(kayitlar)
 
 
 def adaylari_sec(kayitlar):

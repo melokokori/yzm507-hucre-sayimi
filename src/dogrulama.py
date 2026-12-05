@@ -76,11 +76,17 @@ def yaz(satirlar, kare_satirlari, secilen, baseline, adaylar):
     return nihai
 
 
-def calistir():
-    baseline, _, kayitlar = calistir_hepsi()
+def calistir(dosyaya_yaz=True):
+    """dosyaya_yaz=False (kilit sonrası): seçim yeniden yapılır, kayıtlı final_pipeline.json ile
+    karşılaştırılır; dosyaların üzerine yazılmaz."""
+    baseline, _, kayitlar = calistir_hepsi(yaz=dosyaya_yaz)
     adaylar = adaylari_sec(kayitlar)
     referans, satirlar, kare_satirlari, secilen = dogrula(adaylar, baseline)
-    nihai = yaz(satirlar, kare_satirlari, secilen, baseline, adaylar)
+    if dosyaya_yaz:
+        nihai = yaz(satirlar, kare_satirlari, secilen, baseline, adaylar)
+    else:
+        nihai = json.loads(NIHAI_JSON.read_text(encoding="utf-8"))
+        assert nihai["nihai_pipeline"]["ayar"] == tamamla(secilen["ayar"]), "seçim kayıttan farklı!"
     return referans, satirlar, nihai
 
 
