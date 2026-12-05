@@ -46,12 +46,11 @@ pip install -r requirements.txt
 jupyter notebook main.ipynb       # Kernel > Restart & Run All
 ```
 
-**Google Colab:** yeni bir defterde depoyu klonlayıp defteri çalıştırın (özel depo için kişisel erişim
-belirteci gerekir):
+**Google Colab:** yeni bir defterde depoyu klonlayıp defteri çalıştırın:
 
 ```python
-!git clone https://<KULLANICI>:<TOKEN>@github.com/<KULLANICI>/<DEPO>.git
-%cd <DEPO>
+!git clone https://github.com/melokokori/yzm507-hucre-sayimi.git
+%cd yzm507-hucre-sayimi
 !pip install -q -r requirements.txt
 !jupyter nbconvert --to notebook --execute main.ipynb --output main_ciktili.ipynb
 ```

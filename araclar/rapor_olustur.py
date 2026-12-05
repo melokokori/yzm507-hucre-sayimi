@@ -15,7 +15,7 @@ KOK = Path(__file__).resolve().parent.parent
 RAPOR = KOK / "rapor"
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 PDF_ADI = "YZM507_Vize_Raporu_Melih_Turgut_244309019.pdf"
-GITHUB = "https://github.com/melokokori/yzm507-hucre-sayimi (özel depo; öğretim üyesine erişim verildi)"
+GITHUB = "https://github.com/melokokori/yzm507-hucre-sayimi"
 
 
 def oku(yol):
