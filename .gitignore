@@ -7,3 +7,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 main_ciktili.ipynb
+# Teknik rapor veri seti görüntüleri içerir; yalnız dersin teslim ortamına yüklenir
+rapor/
